@@ -1,19 +1,7 @@
 {
-  "fetched_at": "2026-12-16T06:43:02+00:00",
+  "fetched_at": "2026-12-16T17:42:19+00:00",
   "days": 30,
-  "unanswered": [
-    {
-      "comment_id": "17910719346672303",
-      "username": null,
-      "text": "여기 진짜 좋아보이더라고요❤️",
-      "timestamp": "2026-12-03T01:29:02+0000",
-      "like_count": 0,
-      "post_id": "18100053995192062",
-      "post_permalink": "https://www.instagram.com/p/DbSMOPEFIcZ/",
-      "post_caption_start": "에핑에 새로운 기준이 들어섭니다 — SENSO 🏡\n\nNSW 최고 수준인 4.5-Star iCIRT 등급의 DASCO가 짓고, 10년 구조 하자보",
-      "other_replies": []
-    }
-  ],
-  "already_answered": 0,
+  "unanswered": [],
+  "already_answered": 1,
   "errors": []
 }
