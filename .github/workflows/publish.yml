@@ -1,7 +1,7 @@
 name: Publish post
 
 # - push that adds/changes posts/*/APPROVED  -> publish due posts now
-# - every 15 min (schedule, runs from main)   -> publish posts whose publish_at has passed
+# - schedule (runs from main): every 15 min 6-11am Sydney, hourly otherwise -> publish posts whose publish_at has passed
 # - push that changes status/CHECK_REQUEST   -> token check only
 # - push that changes status/DRYRUN_REQUEST  -> dry run of the post folder named in it
 # - manual run from the Actions tab          -> one folder, dry run by default
@@ -12,7 +12,12 @@ on:
       - "status/CHECK_REQUEST"
       - "status/DRYRUN_REQUEST"
   schedule:
-    - cron: "*/15 * * * *"
+    # Private repo = 2,000 free Actions minutes/month, and every run bills at
+    # least 1 minute. So: every 15 min in the morning posting window
+    # (19-23 UTC = 6-11am Sydney summer / 5-10am winter), hourly otherwise.
+    # About 1,200 minutes/month.
+    - cron: "*/15 19-23 * * *"
+    - cron: "0 0-18 * * *"
   workflow_dispatch:
     inputs:
       post:
