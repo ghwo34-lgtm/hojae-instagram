@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-12-16T06:05:32+00:00",
+  "graph_version": "v27.0",
+  "user_token": {
+    "valid": true,
+    "expires_at": "2027-02-14T06:02:57+00:00",
+    "scopes": [
+      "pages_show_list",
+      "business_management",
+      "instagram_basic",
+      "instagram_content_publish",
+      "pages_read_engagement",
+      "pages_manage_posts",
+      "public_profile"
+    ]
+  },
+  "page_token_source": "derived from META_USER_TOKEN",
+  "page_token_expires_at": "never",
+  "page_name": "Hojae Lee Property",
+  "ig_username": "hojae_sweetrealty",
+  "ig_publishing_limit": [
+    {
+      "quota_usage": 0,
+      "config": {
+        "quota_total": 100,
+        "quota_duration": 86400
+      }
+    }
+  ],
+  "ok": true
+}
