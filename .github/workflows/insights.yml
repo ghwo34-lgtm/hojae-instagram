@@ -1,0 +1,103 @@
+name: Reports and comments
+
+# Read-only insights + comment inbox, and approved comment replies.
+# Kept separate from publish.yml so the two never block each other.
+#   - Weekly report: Sunday 08:00 UTC (= 7pm Sydney in summer, 6pm in winter)
+#   - Comment inbox: twice a day (7am / 6pm Sydney summer time)
+#   - On push: status/REPORT_REQUEST -> report, status/COMMENTS_REQUEST -> inbox,
+#              comments/outbox/*.json -> post approved replies (then refresh inbox)
+# Scheduled runs only fire from the default branch (main).
+on:
+  schedule:
+    - cron: "0 8 * * 0"
+    - cron: "0 7,20 * * *"
+  push:
+    paths:
+      - "status/REPORT_REQUEST"
+      - "status/COMMENTS_REQUEST"
+      - "comments/outbox/*.json"
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "report, comments or reply"
+        required: true
+        default: report
+
+permissions:
+  contents: write
+
+concurrency:
+  group: insights-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Work out what to do
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          BEFORE: ${{ github.event.before }}
+          TASK: ${{ inputs.task }}
+        run: |
+          report=false; inbox=false; reply=false
+          case "$EVENT" in
+            schedule)
+              if [ "$SCHEDULE" = "0 8 * * 0" ]; then report=true; else inbox=true; fi ;;
+            workflow_dispatch)
+              case "$TASK" in report) report=true;; comments) inbox=true;; reply) reply=true; inbox=true;; esac ;;
+            push)
+              if [ -n "$BEFORE" ] && ! [[ "$BEFORE" =~ ^0+$ ]] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+                changed=$(git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA")
+              else
+                changed=$(git show --name-only --diff-filter=AM --format= "$GITHUB_SHA")
+              fi
+              echo "$changed" | grep -qx 'status/REPORT_REQUEST' && report=true
+              echo "$changed" | grep -qx 'status/COMMENTS_REQUEST' && inbox=true
+              echo "$changed" | grep -qE '^comments/outbox/[^/]+\.json$' && { reply=true; inbox=true; } ;;
+          esac
+          echo "report=$report" >> "$GITHUB_OUTPUT"
+          echo "inbox=$inbox" >> "$GITHUB_OUTPUT"
+          echo "reply=$reply" >> "$GITHUB_OUTPUT"
+          echo "report=$report inbox=$inbox reply=$reply"
+
+      - name: Post approved replies
+        if: steps.plan.outputs.reply == 'true'
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
+        run: python publisher/comments.py reply
+
+      - name: Refresh comment inbox
+        if: always() && steps.plan.outputs.inbox == 'true'
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
+        run: python publisher/comments.py fetch
+
+      - name: Weekly report
+        if: always() && steps.plan.outputs.report == 'true'
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
+        run: python publisher/report.py
+
+      - name: Save results to the repo
+        if: always()
+        run: |
+          git config user.name "insights-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports comments 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Reports/comments update [skip ci]"
+          for i in 1 2 3 4; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
