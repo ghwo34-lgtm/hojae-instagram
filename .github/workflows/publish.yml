@@ -1,20 +1,23 @@
 name: Publish post
 
-# Runs when an APPROVED marker is added to a post folder (posts/<slug>/APPROVED),
-# when status/CHECK_REQUEST changes (token check only), or by hand from the
-# Actions tab.
+# - push that adds/changes posts/*/APPROVED  -> publish due posts now
+# - every 15 min (schedule, runs from main)   -> publish posts whose publish_at has passed
+# - push that changes status/CHECK_REQUEST   -> token check only
+# - manual run from the Actions tab          -> one folder, dry run by default
 on:
   push:
     paths:
       - "posts/*/APPROVED"
       - "status/CHECK_REQUEST"
+  schedule:
+    - cron: "*/15 * * * *"
   workflow_dispatch:
     inputs:
       post:
-        description: "Post folder, e.g. posts/2026-12-16-intro (leave empty for token check)"
+        description: "Post folder, e.g. posts/2026-12-16-intro (leave empty to publish all due posts)"
         required: false
       dry_run:
-        description: "Dry run (check only, publish nothing)"
+        description: "Dry run (only for a single folder: check, publish nothing)"
         type: boolean
         default: true
 
@@ -28,10 +31,18 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    env:
+      META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+      META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Git identity
+        run: |
+          git config --global user.name "publish-bot"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Work out what to do
         id: plan
@@ -39,52 +50,48 @@ jobs:
           EVENT: ${{ github.event_name }}
           BEFORE: ${{ github.event.before }}
           IN_POST: ${{ inputs.post }}
-          IN_DRY: ${{ inputs.dry_run }}
         run: |
-          check=false; posts=""; dry=""
-          if [ "$EVENT" = "workflow_dispatch" ]; then
-            if [ -z "$IN_POST" ]; then check=true; else posts="$IN_POST"; fi
-            [ "$IN_DRY" = "true" ] && dry="--dry-run"
-          else
+          check=false; queue=false
+          if [ "$EVENT" = "push" ]; then
             if [ -n "$BEFORE" ] && ! [[ "$BEFORE" =~ ^0+$ ]] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
-              changed=$(git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA")
+              changed=$(git diff --name-only "$BEFORE" "$GITHUB_SHA")
             else
-              changed=$(git show --name-only --diff-filter=AM --format= "$GITHUB_SHA")
+              changed=$(git show --name-only --format= "$GITHUB_SHA")
             fi
             echo "$changed" | grep -qx 'status/CHECK_REQUEST' && check=true
-            posts=$(echo "$changed" | grep -E '^posts/[^/]+/APPROVED$' | xargs -r -n1 dirname | tr '\n' ' ')
+            echo "$changed" | grep -qE '^posts/[^/]+/APPROVED$' && queue=true
+          elif [ "$EVENT" = "schedule" ] || [ -z "$IN_POST" ]; then
+            queue=true
           fi
           echo "check=$check" >> "$GITHUB_OUTPUT"
-          echo "posts=$posts" >> "$GITHUB_OUTPUT"
-          echo "dry=$dry" >> "$GITHUB_OUTPUT"
-          echo "check=$check posts=[$posts] $dry"
+          echo "queue=$queue" >> "$GITHUB_OUTPUT"
+          echo "check=$check queue=$queue"
 
       - name: Token check
         if: steps.plan.outputs.check == 'true'
-        env:
-          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
-          META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
-        run: python publisher/publish.py --check
-
-      - name: Publish
-        if: steps.plan.outputs.posts != ''
-        env:
-          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
-          META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
-          POSTS: ${{ steps.plan.outputs.posts }}
-          DRY: ${{ steps.plan.outputs.dry }}
-        run: python publisher/publish.py $DRY $POSTS
-
-      - name: Save results to the repo
-        if: always()
         run: |
-          git config user.name "publish-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in posts/*/result.json status/token-check.json; do
-            if [ -f "$f" ]; then git add "$f"; fi
-          done
+          python publisher/publish.py --check || status=$?
+          git add status/token-check.json
           if ! git diff --cached --quiet; then
-            git commit -m "Publish results [skip ci]"
+            git commit -m "Token check [skip ci]"
             git pull --rebase origin "$GITHUB_REF_NAME" || true
             git push origin "HEAD:$GITHUB_REF_NAME"
           fi
+          exit ${status:-0}
+
+      - name: Publish due posts (all branches)
+        if: steps.plan.outputs.queue == 'true'
+        run: python publisher/publish_due.py
+
+      - name: Manual single folder
+        if: github.event_name == 'workflow_dispatch' && inputs.post != ''
+        env:
+          POST: ${{ inputs.post }}
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          python publisher/publish.py $DRY "$POST" || status=$?
+          if [ -f "$POST/result.json" ]; then
+            git add "$POST/result.json"
+            git diff --cached --quiet || { git commit -m "Publish result [skip ci]"; git push origin "HEAD:$GITHUB_REF_NAME"; }
+          fi
+          exit ${status:-0}
