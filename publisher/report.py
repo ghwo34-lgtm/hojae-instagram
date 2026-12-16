@@ -157,6 +157,9 @@ def build(days: int) -> int:
         ts = dt.datetime.fromisoformat(item["timestamp"].replace("+0000", "+00:00"))
         ins, errs = media_insights(item["id"], token)
         errors += [f"media {item['id']} {e}" for e in errs]
+        # likes/comments also come with the media itself (no insights permission needed)
+        ins.setdefault("likes", item.get("like_count"))
+        ins.setdefault("comments", item.get("comments_count"))
         info = cats.get(item["id"], {})
         posts.append({
             "id": item["id"], "permalink": item.get("permalink"),
@@ -168,6 +171,7 @@ def build(days: int) -> int:
         })
 
     week = [p for p in posts if p["this_week"]]
+    no_perm = sum("permission" in e for e in errors)
     by_cat = defaultdict(list)
     for p in posts:
         by_cat[p["category"]].append(p)
@@ -203,6 +207,9 @@ def build(days: int) -> int:
                      f"{rate(m):.1f}% |")
     else:
         L.append("- 이번 기간에 올린 게시물이 없어요.")
+    if no_perm:
+        L += ["", "> ⚠️ 도달·저장·공유 숫자는 토큰에 `instagram_manage_insights` 권한이 없어서 비어 있어요. "
+                  "권한을 추가하면 다음 리포트부터 채워집니다."]
     L += ["", "## 4. 잘 되는 주제 (전체 게시물 기준)",
           "저장·공유율 = (저장+공유) ÷ 도달. '나중에 다시 볼 만한 정보'일수록 높아요.", ""]
     ranked = sorted(by_cat.items(),
@@ -228,7 +235,11 @@ def build(days: int) -> int:
         L.append(f"- 아직 데이터가 없어요: {herr}")
     if errors:
         L += ["", "<details><summary>못 가져온 항목 (기술 메모)</summary>", ""]
-        L += [f"- {e}" for e in errors[:30]]
+        uniq = {}
+        for e in errors:
+            key = e.split(" -> ", 1)[-1]
+            uniq[key] = uniq.get(key, 0) + 1
+        L += [f"- {k} ({n}건)" for k, n in list(uniq.items())[:15]]
         L += ["", "</details>"]
     L.append("")
 
