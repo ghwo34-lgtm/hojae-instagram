@@ -130,8 +130,10 @@ def main() -> int:
         sha = git("rev-parse", "HEAD", cwd=wt).strip()
         print(f"{slug}: publishing {todo} from {branch}@{sha[:7]}", flush=True)
         env = dict(os.environ, GITHUB_SHA=sha)
-        r = subprocess.run([sys.executable, str(wt / "publisher" / "publish.py"),
-                            f"posts/{slug}"], cwd=wt, env=env)
+        # Always run main's publisher (it knows where images are hosted),
+        # even for a draft branch that is behind main.
+        r = subprocess.run([sys.executable, str(ROOT / "publisher" / "publish.py"),
+                            str(wt / "posts" / slug)], cwd=wt, env=env)
         if r.returncode != 0:
             rc = 1
         res_file = wt / "posts" / slug / "result.json"

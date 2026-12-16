@@ -12,6 +12,14 @@ Instagram @hojae_sweetrealty + Facebook page "Hojae Lee Property" 자동 업로�
    - 실패한 플랫폼은 최대 3번까지 자동 재시도
 4. 결과(링크/오류)는 `posts/<폴더>/result.json`에 자동 저장
 
+## 이미지 호스팅 (공개 저장소 분리)
+이 저장소는 비공개로 두고, 게시 이미지(JPEG)만 공개 저장소 `ghwo34-lgtm/hojae-instagram-media`의
+`posts/<slug>/`에 올립니다. **APPROVED를 넣기 전에 반드시** `python tools/sync_media.py posts/<slug>` 실행 →
+이미지가 media 저장소에 push되고 `posts/<slug>/MEDIA_REF`(media 커밋)가 생깁니다. 이 파일도 같이 커밋하세요.
+게시 전에 publish.py가 media 이미지 크기를 로컬과 비교해서 다르면 멈춥니다.
+시험: `status/DRYRUN_REQUEST`에 `posts/<slug>` 한 줄을 써서 push → 이미지·토큰만 확인(게시 안 함).
+개인정보처리방침: https://github.com/ghwo34-lgtm/hojae-instagram-media/blob/main/PRIVACY.md
+
 ## 구성
 - `tools/carousel.py` — Pillow 슬라이드 헬퍼(브랜드 팔레트, Pretendard, 1080×1350). PNG(보관) + JPG(게시용, 인스타는 JPEG만 허용) 동시 저장
 - `posts/<slug>/build.py` — 게시물별 이미지 생성 스크립트
@@ -39,4 +47,4 @@ Instagram @hojae_sweetrealty + Facebook page "Hojae Lee Property" 자동 업로�
   (`comment_id`, `message`, `approved_by`, `approved_at`)으로 push → 답글 게시, 결과는 같은 파일의 `result`에 기록.
   우리 게시물에 달린 댓글이 아니면 자동으로 멈춤. 바로 모으려면 `status/COMMENTS_REQUEST` 변경 후 push.
 - 필요한 권한: `instagram_manage_insights`, `instagram_manage_comments` (토큰에 추가 후 `META_USER_TOKEN` 교체).
-- 자동 일정(cron)은 main 브랜치에 합쳐진 뒤부터 돌아감. 저장소가 공개라서 리포트 숫자와 댓글 내용도 공개된다는 점 참고.
+- 자동 일정(cron)은 main 브랜치에 합쳐진 뒤부터 돌아감. 리포트·댓글은 이 (비공개) 저장소에만 저장됨.

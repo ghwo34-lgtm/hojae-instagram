@@ -1,16 +1,24 @@
 name: Publish post
 
 # - push that adds/changes posts/*/APPROVED  -> publish due posts now
-# - every 15 min (schedule, runs from main)   -> publish posts whose publish_at has passed
+# - schedule (runs from main): every 15 min around posting times, hourly otherwise -> publish posts whose publish_at has passed
 # - push that changes status/CHECK_REQUEST   -> token check only
+# - push that changes status/DRYRUN_REQUEST  -> dry run of the post folder named in it
 # - manual run from the Actions tab          -> one folder, dry run by default
 on:
   push:
     paths:
       - "posts/*/APPROVED"
       - "status/CHECK_REQUEST"
+      - "status/DRYRUN_REQUEST"
   schedule:
-    - cron: "*/15 * * * *"
+    # Private repo = 2,000 free Actions minutes/month, and every run bills at
+    # least 1 minute. So: every 15 min around the posting times
+    # (Mon-Fri 19:30 Sydney = 08:30 UTC summer / 09:30 winter;
+    #  Sat 09:00 Sydney = 22:00 UTC Fri summer / 23:00 winter), hourly otherwise.
+    # About 1,100 minutes/month.
+    - cron: "*/15 8-9,22-23 * * *"
+    - cron: "0 0-7,10-21 * * *"
   workflow_dispatch:
     inputs:
       post:
@@ -60,6 +68,7 @@ jobs:
             fi
             echo "$changed" | grep -qx 'status/CHECK_REQUEST' && check=true
             echo "$changed" | grep -qE '^posts/[^/]+/APPROVED$' && queue=true
+            echo "$changed" | grep -qx 'status/DRYRUN_REQUEST' && echo "dry_post=$(head -n1 status/DRYRUN_REQUEST | tr -cd 'A-Za-z0-9/._-')" >> "$GITHUB_OUTPUT"
           elif [ "$EVENT" = "schedule" ] || [ -z "$IN_POST" ]; then
             queue=true
           fi
@@ -78,6 +87,12 @@ jobs:
             git push origin "HEAD:$GITHUB_REF_NAME"
           fi
           exit ${status:-0}
+
+      - name: Dry run (status/DRYRUN_REQUEST = one post folder; checks images + token, posts nothing)
+        if: steps.plan.outputs.dry_post != ''
+        env:
+          POST: ${{ steps.plan.outputs.dry_post }}
+        run: python publisher/publish.py --dry-run "$POST"
 
       - name: Publish due posts (all branches)
         if: steps.plan.outputs.queue == 'true'

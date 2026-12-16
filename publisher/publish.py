@@ -157,30 +157,41 @@ def load_post(folder: Path) -> tuple[list[Path], str]:
     return slides, caption
 
 
+# Images are served from a separate PUBLIC repo that holds only post images
+# (this repo can then be private). Path there: posts/<slug>/NN.jpg.
+# posts/<slug>/MEDIA_REF pins the media-repo commit to use (written by
+# tools/sync_media.py); without it the media repo's main branch is used.
+MEDIA_REPO = os.environ.get("MEDIA_REPO", "ghwo34-lgtm/hojae-instagram-media")
+
+
 def public_urls(slides: list[Path]) -> list[str]:
-    repo = os.environ.get("GITHUB_REPOSITORY", "ghwo34-lgtm/hojae-instagram")
-    ref = os.environ.get("GITHUB_SHA") or os.environ.get("IMAGE_REF", "main")
-    urls = []
-    for p in slides:
-        rel = p.resolve().relative_to(REPO_ROOT).as_posix()
-        urls.append(f"https://raw.githubusercontent.com/{repo}/{ref}/"
-                    + urllib.parse.quote(rel))
-    return urls
+    folder = slides[0].resolve().parent
+    ref_file = folder / "MEDIA_REF"
+    ref = ref_file.read_text().strip() if ref_file.exists() else "main"
+    return [f"https://raw.githubusercontent.com/{MEDIA_REPO}/{ref}/posts/"
+            + urllib.parse.quote(f"{folder.name}/{p.name}") for p in slides]
 
 
-def check_urls(urls: list[str]) -> None:
-    for u in urls:
+def check_urls(urls: list[str], slides: list[Path] | None = None) -> None:
+    """Each image must be reachable, JPEG, and (when known) the same size as
+    the local slide, so a stale or wrong image is never published."""
+    for i, u in enumerate(urls):
+        want = slides[i].stat().st_size if slides else None
         for attempt in range(6):
             try:
                 req = urllib.request.Request(u, method="HEAD")
                 with urllib.request.urlopen(req, timeout=30) as r:
                     ctype = r.headers.get("Content-Type", "")
-                    if r.status == 200 and "jpeg" in ctype:
-                        break
-                    raise RuntimeError(f"status {r.status} type {ctype}")
+                    size = r.headers.get("Content-Length")
+                    if r.status != 200 or "jpeg" not in ctype:
+                        raise RuntimeError(f"status {r.status} type {ctype}")
+                    if want and size and int(size) != want:
+                        raise RuntimeError(f"size {size} != local {want}")
+                    break
             except Exception as e:  # noqa: BLE001
                 if attempt == 5:
-                    raise SystemExit(f"Image not reachable: {u} ({e})")
+                    raise SystemExit(f"Image not ready: {u} ({e}). "
+                                     "Run tools/sync_media.py for this post first.")
                 time.sleep(5)
 
 
@@ -256,7 +267,7 @@ def run_post(folder: Path, dry_run: bool) -> int:
     result = json.loads(result_file.read_text()) if result_file.exists() else {}
 
     log(f"Post: {folder.name} | {len(slides)} slide(s) | caption {len(caption)} chars")
-    check_urls(urls)
+    check_urls(urls, slides)
     log("Images reachable.")
     token, src = page_token()
     acct = verify_accounts(token)
