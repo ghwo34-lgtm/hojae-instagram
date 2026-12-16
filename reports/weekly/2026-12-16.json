@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T06:36:51+00:00",
+  "generated_at": "2026-12-16T06:37:46+00:00",
   "days": 7,
   "profile": {
     "id": "17841438409024514",
@@ -18,7 +18,10 @@
       "this_week": true,
       "title": "평면도 읽는 법 5가지",
       "category": "정보",
-      "metrics": {}
+      "metrics": {
+        "likes": 0,
+        "comments": 0
+      }
     },
     {
       "id": "17909886231471109",
@@ -27,7 +30,10 @@
       "this_week": false,
       "title": "에핑, 비싸기만 한 동네일까요? 📊",
       "category": "미분류",
-      "metrics": {}
+      "metrics": {
+        "likes": 11,
+        "comments": 1
+      }
     },
     {
       "id": "18110328005118492",
@@ -36,7 +42,10 @@
       "this_week": false,
       "title": "🏠 첫 집 살 때, 세금 한 푼도 안 낼 수 있다…",
       "category": "미분류",
-      "metrics": {}
+      "metrics": {
+        "likes": 15,
+        "comments": 1
+      }
     },
     {
       "id": "18003204032994438",
@@ -45,7 +54,10 @@
       "this_week": false,
       "title": "\"거기 공장 있던 데 아니에요?\"",
       "category": "미분류",
-      "metrics": {}
+      "metrics": {
+        "likes": 17,
+        "comments": 1
+      }
     },
     {
       "id": "18016928966712235",
@@ -54,7 +66,10 @@
       "this_week": false,
       "title": "🏠 부동산 초보자를 위한 집 구매 A to Z",
       "category": "미분류",
-      "metrics": {}
+      "metrics": {
+        "likes": 8,
+        "comments": 1
+      }
     },
     {
       "id": "18414006052148611",
@@ -63,7 +78,10 @@
       "this_week": false,
       "title": "🏙️ THE NEXT RHODES? — 콩코드 센…",
       "category": "미분류",
-      "metrics": {}
+      "metrics": {
+        "likes": 12,
+        "comments": 1
+      }
     },
     {
       "id": "18100053995192062",
@@ -72,7 +90,10 @@
       "this_week": false,
       "title": "에핑에 새로운 기준이 들어섭니다 — SENSO 🏡",
       "category": "미분류",
-      "metrics": {}
+      "metrics": {
+        "likes": 11,
+        "comments": 2
+      }
     },
     {
       "id": "18130349467716180",
@@ -81,7 +102,10 @@
       "this_week": false,
       "title": "집은 단순한 공간이 아닙니다.",
       "category": "미분류",
-      "metrics": {}
+      "metrics": {
+        "likes": 9,
+        "comments": 1
+      }
     },
     {
       "id": "17972886258073809",
@@ -90,7 +114,10 @@
       "this_week": false,
       "title": "✔️ 시드니 신축 정보",
       "category": "미분류",
-      "metrics": {}
+      "metrics": {
+        "likes": 9,
+        "comments": 1
+      }
     },
     {
       "id": "18153151183498123",
@@ -99,7 +126,10 @@
       "this_week": false,
       "title": "안녕하세요.",
       "category": "미분류",
-      "metrics": {}
+      "metrics": {
+        "likes": 9,
+        "comments": 1
+      }
     }
   ],
   "errors": [

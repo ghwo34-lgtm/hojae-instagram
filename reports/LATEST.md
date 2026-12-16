@@ -3,7 +3,7 @@
 @hojae_sweetrealty · 기간: 최근 7일 (2026-12-09 ~ 2026-12-16, 시드니 기준)
 
 ## 1. 팔로워
-- 현재 **82명** (첫 기록이라 다음 주부터 증감이 나옵니다)
+- 현재 **82명** (지난 리포트 대비 +0명)
 
 ## 2. 계정 전체 (최근 7일)
 - 도달(본 사람 수): —
@@ -14,7 +14,9 @@
 ## 3. 이번 주 게시물
 | 날짜 | 게시물 | 카테고리 | 도달 | 저장 | 공유 | 좋아요 | 댓글 | 팔로우 | 저장·공유율 |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-16 | [평면도 읽는 법 5가지](https://www.instagram.com/p/Dg_9aOJIM7X/) | 정보 | — | — | — | — | — | — | 0.0% |
+| 2026-12-16 | [평면도 읽는 법 5가지](https://www.instagram.com/p/Dg_9aOJIM7X/) | 정보 | — | — | — | 0 | 0 | — | 0.0% |
+
+> ⚠️ 도달·저장·공유 숫자는 토큰에 `instagram_manage_insights` 권한이 없어서 비어 있어요. 권한을 추가하면 다음 리포트부터 채워집니다.
 
 ## 4. 잘 되는 주제 (전체 게시물 기준)
 저장·공유율 = (저장+공유) ÷ 도달. '나중에 다시 볼 만한 정보'일수록 높아요.
@@ -32,35 +34,6 @@ Top 3 게시물:
 
 <details><summary>못 가져온 항목 (기술 메모)</summary>
 
-- account reach: GET /17841438409024514/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- account views: GET /17841438409024514/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- account accounts_engaged: GET /17841438409024514/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- account total_interactions: GET /17841438409024514/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- account profile_links_taps: GET /17841438409024514/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- account follows_and_unfollows: GET /17841438409024514/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- media 17890375824505791 reach: GET /17890375824505791/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- media 17890375824505791 saved: GET /17890375824505791/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- media 17890375824505791 shares: GET /17890375824505791/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- media 17890375824505791 likes: GET /17890375824505791/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- media 17890375824505791 comments: GET /17890375824505791/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- media 17890375824505791 total_interactions: GET /17890375824505791/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- media 17890375824505791 views: GET /17890375824505791/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- media 17890375824505791 follows: GET /17890375824505791/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- media 17890375824505791 profile_visits: GET /17890375824505791/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- media 17909886231471109 reach: GET /17909886231471109/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- media 17909886231471109 saved: GET /17909886231471109/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- media 17909886231471109 shares: GET /17909886231471109/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- media 17909886231471109 likes: GET /17909886231471109/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- media 17909886231471109 comments: GET /17909886231471109/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- media 17909886231471109 total_interactions: GET /17909886231471109/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- media 17909886231471109 views: GET /17909886231471109/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- media 17909886231471109 follows: GET /17909886231471109/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- media 17909886231471109 profile_visits: GET /17909886231471109/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- media 18110328005118492 reach: GET /18110328005118492/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- media 18110328005118492 saved: GET /18110328005118492/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- media 18110328005118492 shares: GET /18110328005118492/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- media 18110328005118492 likes: GET /18110328005118492/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- media 18110328005118492 comments: GET /18110328005118492/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-- media 18110328005118492 total_interactions: GET /18110328005118492/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
+- HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action (96건)
 
 </details>
