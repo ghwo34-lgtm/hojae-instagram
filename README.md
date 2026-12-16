@@ -28,3 +28,15 @@ Instagram @hojae_sweetrealty + Facebook page "Hojae Lee Property" 자동 업로�
 ## 주의
 - Meta 앱이 개발 모드면 API로 올린 페이스북 게시물이 다른 사람에게 안 보이거나 이미지가 빠질 수 있음 → 앱을 Live 모드로 전환 필요
 - 인스타 API 게시 한도: 24시간에 100개(캐러셀 1개 = 1개)
+
+## 주간 리포트 · 댓글 관리 (`.github/workflows/insights.yml`)
+- **주간 리포트**: 매주 일요일 저녁(시드니 7시 무렵) 자동 생성 → `reports/LATEST.md` (지난 것은 `reports/weekly/`).
+  팔로워 증감, 게시물별 도달·저장·공유, 카테고리별 성과, 팔로워 접속 시간(팔로워 100명 이상부터).
+  게시물 카테고리는 `reports/categories.json`에 IG 게시물 ID별로 적어 둠(새 게시물 올릴 때 Claude가 추가).
+  바로 만들고 싶으면 `status/REPORT_REQUEST`를 바꿔서 push.
+- **댓글**: 하루 두 번(아침 7시·저녁 6시) 새 댓글을 모아 `comments/inbox.json`에 저장(아직 답글 안 단 것만).
+  Claude가 답글 초안을 Andy에게 보여주고, Andy가 확인한 것만 `comments/outbox/<날짜-번호>.json`
+  (`comment_id`, `message`, `approved_by`, `approved_at`)으로 push → 답글 게시, 결과는 같은 파일의 `result`에 기록.
+  우리 게시물에 달린 댓글이 아니면 자동으로 멈춤. 바로 모으려면 `status/COMMENTS_REQUEST` 변경 후 push.
+- 필요한 권한: `instagram_manage_insights`, `instagram_manage_comments` (토큰에 추가 후 `META_USER_TOKEN` 교체).
+- 자동 일정(cron)은 main 브랜치에 합쳐진 뒤부터 돌아감. 저장소가 공개라서 리포트 숫자와 댓글 내용도 공개된다는 점 참고.
