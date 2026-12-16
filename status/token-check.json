@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-16T06:15:48+00:00",
+  "checked_at": "2026-12-16T06:35:16+00:00",
   "graph_version": "v27.0",
   "user_token": {
     "valid": true,
@@ -20,7 +20,7 @@
   "ig_username": "hojae_sweetrealty",
   "ig_publishing_limit": [
     {
-      "quota_usage": 0,
+      "quota_usage": 2,
       "config": {
         "quota_total": 100,
         "quota_duration": 86400
