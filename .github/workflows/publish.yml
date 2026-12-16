@@ -1,0 +1,90 @@
+name: Publish post
+
+# Runs when an APPROVED marker is added to a post folder (posts/<slug>/APPROVED),
+# when status/CHECK_REQUEST changes (token check only), or by hand from the
+# Actions tab.
+on:
+  push:
+    paths:
+      - "posts/*/APPROVED"
+      - "status/CHECK_REQUEST"
+  workflow_dispatch:
+    inputs:
+      post:
+        description: "Post folder, e.g. posts/2026-12-16-intro (leave empty for token check)"
+        required: false
+      dry_run:
+        description: "Dry run (check only, publish nothing)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Work out what to do
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          IN_POST: ${{ inputs.post }}
+          IN_DRY: ${{ inputs.dry_run }}
+        run: |
+          check=false; posts=""; dry=""
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            if [ -z "$IN_POST" ]; then check=true; else posts="$IN_POST"; fi
+            [ "$IN_DRY" = "true" ] && dry="--dry-run"
+          else
+            if [ -n "$BEFORE" ] && ! [[ "$BEFORE" =~ ^0+$ ]] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+              changed=$(git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA")
+            else
+              changed=$(git show --name-only --diff-filter=AM --format= "$GITHUB_SHA")
+            fi
+            echo "$changed" | grep -qx 'status/CHECK_REQUEST' && check=true
+            posts=$(echo "$changed" | grep -E '^posts/[^/]+/APPROVED$' | xargs -r -n1 dirname | tr '\n' ' ')
+          fi
+          echo "check=$check" >> "$GITHUB_OUTPUT"
+          echo "posts=$posts" >> "$GITHUB_OUTPUT"
+          echo "dry=$dry" >> "$GITHUB_OUTPUT"
+          echo "check=$check posts=[$posts] $dry"
+
+      - name: Token check
+        if: steps.plan.outputs.check == 'true'
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
+        run: python publisher/publish.py --check
+
+      - name: Publish
+        if: steps.plan.outputs.posts != ''
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
+          POSTS: ${{ steps.plan.outputs.posts }}
+          DRY: ${{ steps.plan.outputs.dry }}
+        run: python publisher/publish.py $DRY $POSTS
+
+      - name: Save results to the repo
+        if: always()
+        run: |
+          git config user.name "publish-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in posts/*/result.json status/token-check.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish results [skip ci]"
+            git pull --rebase origin "$GITHUB_REF_NAME" || true
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
