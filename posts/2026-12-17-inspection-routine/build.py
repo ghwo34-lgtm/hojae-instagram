@@ -1,4 +1,5 @@
 """People/everyday post: Hojae's 5-step routine at a 15-minute open inspection.
+Colors: 사람/일상 = gold + warm cream (post-conventions, 2026-12-17).
 
 Run from the repo root:  python posts/2026-12-17-inspection-routine/build.py
 Text-only design (no photos needed). No prices, no project names.
@@ -7,35 +8,40 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
-from carousel import (CREAM, GOLD, GREEN, INK, MUTED, SAND, TERRA, H, W,  # noqa: E402
+from carousel import (GOLD, INK, MUTED, SAND, TERRA, H, W,  # noqa: E402
                       canvas, font, footer, save, text_block, topbar, wrap)
 
 OUT = Path(__file__).resolve().parent
 TOTAL = 8
 LABEL = "사람·일상"
 
+# 사람/일상 palette (Andy, 2026-12-17): gold + warm cream on the shared sand base
+WARM = "#FBF5EA"       # warm cream cards/panels
+GOLD_DEEP = "#8F6E2F"  # gold dark enough for text/badges on light backgrounds
+BROWN = "#2B2112"      # warm dark ink for headlines and text on gold
 
-def num_badge(d, cx, cy, n, r=29, fill=TERRA, size=32):
-    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=fill, outline=CREAM, width=4)
-    d.text((cx, cy + 1), str(n), font=font("Bold", size), fill=CREAM, anchor="mm")
+
+def num_badge(d, cx, cy, n, r=29, fill=GOLD_DEEP, size=32):
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=fill, outline=WARM, width=4)
+    d.text((cx, cy + 1), str(n), font=font("Bold", size), fill=WARM, anchor="mm")
 
 
 def header(d, idx, step, title, minutes=None):
     topbar(d, idx, TOTAL)
-    d.rounded_rectangle((80, 170, 290, 228), radius=29, fill=GREEN)
-    d.text((185, 183), LABEL, font=font("Bold", 28), fill=CREAM, anchor="ma")
+    d.rounded_rectangle((80, 170, 290, 228), radius=29, fill=GOLD)
+    d.text((185, 183), LABEL, font=font("Bold", 28), fill=BROWN, anchor="ma")
     if step:
         num_badge(d, 340, 199, step)
     if minutes:
-        d.text((W - 80, 183), minutes, font=font("SemiBold", 28), fill=GOLD, anchor="ra")
-    return text_block(d, (80, 270), title, font("Bold", 62), fill=GREEN, spacing=1.3)
+        d.text((W - 80, 183), minutes, font=font("SemiBold", 28), fill=GOLD_DEEP, anchor="ra")
+    return text_block(d, (80, 270), title, font("Bold", 62), fill=BROWN, spacing=1.3)
 
 
-def card(d, top, rows, accent=TERRA, label=None):
+def card(d, top, rows, accent=GOLD_DEEP, label=None):
     """rows: list of (left, right) pairs; right may be ''."""
     lh = 66
     h = len(rows) * lh + (110 if label else 70)
-    d.rounded_rectangle((80, top, W - 80, top + h), radius=28, fill=CREAM)
+    d.rounded_rectangle((80, top, W - 80, top + h), radius=28, fill=WARM)
     y = top + 40
     if label:
         d.text((120, y), label, font=font("SemiBold", 30), fill=accent)
@@ -54,22 +60,29 @@ def tip(d, top, text):
     f = font("Medium", 34)
     n = len(wrap(d, text, f, W - 240))
     h = 110 + n * int(34 * 1.45)
-    d.rounded_rectangle((80, top, W - 80, top + h), radius=28, fill=GREEN)
-    d.text((120, top + 36), "호재's TIP", font=font("SemiBold", 28), fill=GOLD)
-    text_block(d, (120, top + 84), text, f, fill=SAND, max_w=W - 240)
+    d.rounded_rectangle((80, top, W - 80, top + h), radius=28, fill=GOLD)
+    d.text((120, top + 36), "호재's TIP", font=font("Bold", 28), fill=WARM)
+    text_block(d, (120, top + 84), text, f, fill=BROWN, max_w=W - 240)
     return top + h
 
 
+def gold_topbar(d, idx):
+    f = font("Medium", 26)
+    d.text((80, 70), "@hojae_sweetrealty", font=f, fill=BROWN)
+    d.text((W - 80, 70), f"{idx:02d} / {TOTAL:02d}", font=f, fill=BROWN, anchor="ra")
+
+
 def cover():
-    img, d = canvas(GREEN)
-    topbar(d, 1, TOTAL, dark=True)
-    d.text((80, 380), "중개사의 인스펙션 루틴", font=font("SemiBold", 30), fill=GOLD)
+    img, d = canvas(GOLD)
+    gold_topbar(d, 1)
+    d.text((80, 380), "중개사의 인스펙션 루틴", font=font("SemiBold", 30), fill=WARM)
     y = text_block(d, (80, 440), "오픈하우스 15분,\n저는 이 순서로\n봅니다", font("Bold", 92),
-                   fill=SAND, spacing=1.3)
-    d.rectangle((80, y + 30, 200, y + 36), fill=TERRA)
+                   fill=BROWN, spacing=1.3)
+    d.rectangle((80, y + 30, 200, y + 36), fill=WARM)
     text_block(d, (80, y + 80), "집 보러 가면 뭘 봐야 할지 몰라\n구경만 하고 나오셨다면.",
-               font("Regular", 40), fill=SAND)
-    footer(d, dark=True)
+               font("Regular", 40), fill=BROWN)
+    d.text((W // 2, H - 90), "Hojae Lee · Sweet Realty", font=font("Medium", 26), fill=BROWN,
+           anchor="ma")
     save(img, OUT, 1)
 
 
@@ -129,7 +142,7 @@ def step_light():
                          ("창을 열었을 때 소리", "닫았을 때와 비교"),
                          ("앞 건물과의 거리", "프라이버시·조망")], label="체크 포인트")
     text_block(d, (80, y + 50), "가능하면 낮 시간 인스펙션에 한 번 더 가보세요.",
-               font("SemiBold", 34), fill=TERRA)
+               font("SemiBold", 34), fill=GOLD_DEEP)
     footer(d)
     save(img, OUT, 5)
 
@@ -159,7 +172,7 @@ def step_questions():
           ("판매 방식과 일정은 어떻게 되나요?",
            "경매(Auction)인지, 오퍼를 받는지")]
     for i, (q, a) in enumerate(qs, 1):
-        d.rounded_rectangle((80, top, W - 80, top + 170), radius=24, fill=CREAM)
+        d.rounded_rectangle((80, top, W - 80, top + 170), radius=24, fill=WARM)
         num_badge(d, 140, top + 58, i, r=24, size=26)
         d.text((185, top + 36), q, font=font("SemiBold", 34), fill=INK)
         d.text((185, top + 100), a, font=font("Regular", 28), fill=MUTED)
@@ -169,25 +182,25 @@ def step_questions():
 
 
 def cta():
-    img, d = canvas(GREEN)
-    topbar(d, TOTAL, TOTAL, dark=True)
+    img, d = canvas(GOLD)
+    gold_topbar(d, TOTAL)
     y = text_block(d, (80, 330), "다음 인스펙션,\n같이 가실래요?", font("Bold", 84),
-                   fill=SAND, spacing=1.3)
+                   fill=BROWN, spacing=1.3)
     text_block(d, (80, y + 30),
                "보고 오신 집이 고민되시면 DM 주세요.\n체크한 내용을 같이 정리해 드릴게요.",
-               font("Regular", 38), fill=SAND)
-    # Standard contact block (post-conventions)
+               font("Regular", 38), fill=BROWN)
+    # Standard contact block (post-conventions) on a warm-cream panel
     top = H - 470
-    d.line((80, top, W - 80, top), fill="#3A4A40", width=2)
+    d.rectangle((0, top - 20, W, H), fill=WARM)
     d.text((80, top + 45), "상담 문의", font=font("SemiBold", 34), fill=TERRA)
-    contact = [("hojae@sweetrealty.com.au", SAND), ("0435 938 771", SAND),
-               ("@hojae_sweetrealty", GOLD)]
+    contact = [("hojae@sweetrealty.com.au", BROWN), ("0435 938 771", BROWN),
+               ("@hojae_sweetrealty", GOLD_DEEP)]
     yy = top + 110
     for line, col in contact:
         d.text((80, yy), line, font=font("Medium", 40), fill=col)
         yy += 60
     d.text((80, H - 95), "Hojae Lee · Sales Consultant | Sweet Realty",
-           font=font("Regular", 28), fill="#B9B3A6")
+           font=font("Regular", 28), fill=MUTED)
     save(img, OUT, TOTAL)
 
 
