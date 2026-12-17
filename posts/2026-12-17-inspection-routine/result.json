@@ -1,0 +1,12 @@
+{
+  "instagram": {
+    "error": "POST /17841438409024514/media_publish -> HTTP 400 OAuthException code=9007 sub=2207027: Media ID is not available",
+    "failed_at": "2026-12-17T08:51:47+00:00",
+    "attempts": 1
+  },
+  "facebook": {
+    "post_id": "1529670193567632_122101225677584576",
+    "permalink": "https://www.facebook.com/122100093177584576/posts/122101225677584576",
+    "published_at": "2026-12-17T08:52:07+00:00"
+  }
+}
