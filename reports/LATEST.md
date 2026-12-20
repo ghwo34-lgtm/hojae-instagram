@@ -1,39 +1,34 @@
-# 주간 인스타 리포트 · 2026-12-16
+# 주간 인스타 리포트 · 2026-12-21
 
-@hojae_sweetrealty · 기간: 최근 7일 (2026-12-09 ~ 2026-12-16, 시드니 기준)
+@hojae_sweetrealty · 기간: 최근 7일 (2026-12-14 ~ 2026-12-21, 시드니 기준)
 
 ## 1. 팔로워
-- 현재 **82명** (지난 리포트 대비 +0명)
+- 현재 **86명** (지난 리포트 대비 +4명)
 
 ## 2. 계정 전체 (최근 7일)
-- 도달(본 사람 수): —
-- 조회수: —
-- 반응한 계정: — · 총 반응: —
-- 프로필 링크 탭: —
+- 도달(본 사람 수): 35
+- 조회수: 304
+- 반응한 계정: 11 · 총 반응: 33
+- 프로필 링크 탭: 0
 
 ## 3. 이번 주 게시물
 | 날짜 | 게시물 | 카테고리 | 도달 | 저장 | 공유 | 좋아요 | 댓글 | 팔로우 | 저장·공유율 |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-16 | [평면도 읽는 법 5가지](https://www.instagram.com/p/Dg_9aOJIM7X/) | 정보 | — | — | — | 0 | 0 | — | 0.0% |
-
-> ⚠️ 도달·저장·공유 숫자는 토큰에 `instagram_manage_insights` 권한이 없어서 비어 있어요. 권한을 추가하면 다음 리포트부터 채워집니다.
+| 2026-12-16 | [평면도 읽는 법 5가지](https://www.instagram.com/p/Dg_9aOJIM7X/) | 정보 | 22 | 0 | 0 | 7 | 1 | 0 | 0.0% |
+| 2026-12-17 | [집 보러 갔는데, 구경만 하고 나온 적 있으신가요…](https://www.instagram.com/p/DhCzEHBm4Ed/) | 미분류 | 27 | 0 | 0 | 6 | 1 | 0 | 0.0% |
+| 2026-12-18 | [계약서를 교환했는데, 하루 이틀 지나 마음이 흔들…](https://www.instagram.com/p/DhFXaDzo40s/) | 미분류 | 22 | 0 | 0 | 4 | 1 | 0 | 0.0% |
+| 2026-12-19 | [Off the plan, 어떻게 고르면 더 든든할…](https://www.instagram.com/p/DhHZIn0oJT8/) | 미분류 | 19 | 0 | 0 | 6 | 1 | 0 | 0.0% |
 
 ## 4. 잘 되는 주제 (전체 게시물 기준)
 저장·공유율 = (저장+공유) ÷ 도달. '나중에 다시 볼 만한 정보'일수록 높아요.
 
-- **정보** (1개): 평균 도달 0 · 저장·공유율 0.0%
-- **미분류** (9개): 평균 도달 0 · 저장·공유율 0.0%
+- **미분류** (12개): 평균 도달 40 · 저장·공유율 0.3%
+- **정보** (1개): 평균 도달 22 · 저장·공유율 0.0%
 
 Top 3 게시물:
-1. [평면도 읽는 법 5가지](https://www.instagram.com/p/Dg_9aOJIM7X/) · 0.0% (도달 —)
-2. [에핑, 비싸기만 한 동네일까요? 📊](https://www.instagram.com/p/DdloOlilI7h/) · 0.0% (도달 —)
-3. [🏠 첫 집 살 때, 세금 한 푼도 안 낼 수 있다…](https://www.instagram.com/p/DdieWb5lJzu/) · 0.0% (도달 —)
+1. [🏙️ THE NEXT RHODES? — 콩코드 센…](https://www.instagram.com/p/DbhlKchlJDf/) · 2.6% (도달 39)
+2. [에핑에 새로운 기준이 들어섭니다 — SENSO 🏡](https://www.instagram.com/p/DbSMOPEFIcZ/) · 1.5% (도달 67)
+3. [Off the plan, 어떻게 고르면 더 든든할…](https://www.instagram.com/p/DhHZIn0oJT8/) · 0.0% (도달 19)
 
 ## 5. 팔로워가 접속하는 시간 (시드니 시간)
-- 아직 데이터가 없어요: GET /17841438409024514/insights -> HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action
-
-<details><summary>못 가져온 항목 (기술 메모)</summary>
-
-- HTTP 400 OAuthException code=10 sub=None: (#10) Application does not have permission for this action (96건)
-
-</details>
+- 아직 데이터가 없어요: no data (Meta gives this only for accounts with 100+ followers)
