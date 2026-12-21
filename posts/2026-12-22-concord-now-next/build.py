@@ -176,7 +176,7 @@ def fit():
                          ("이사까지 여유 있게 준비하는 분", "2029년 완공 목표")])
     text_block(d, (80, y + 45), "하나라도 내 이야기 같다면, 동네부터 가볍게 둘러보세요.",
                font("SemiBold", 34), fill=TERRA)
-    source_line(d, "개발사 발표 계획 기준 · NSW 주정부 심사 중(2026년 12월 초)으로 바뀔 수 있어요")
+    source_line(d, "개발사 발표 계획 기준 · NSW 주정부 심사 중(12월 초 확인)이라 바뀔 수 있어요")
     footer(d)
     save(img, OUT, 6)
 
