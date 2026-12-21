@@ -7,7 +7,7 @@ Developer facts: billbergia.com.au (276 homes in the first stage, 1,336 in total
 2029 completion target, ~4,000 sqm park, supermarket, childcare), checked 2026-12-22.
 Official facts: nsw.gov.au (Metro West opening 2032, Olympic Park-Hunter Street 15 min),
 sydneymetro.info (North Strathfield T9 interchange), NSW Planning Portal
-SSD-81999457 (at Assessment stage), nsw.gov.au off-the-plan page (sunset clause). No prices on purpose.
+SSD-81999457 (at Assessment stage). No prices on purpose.
 """
 import sys
 from pathlib import Path
@@ -167,16 +167,16 @@ def precinct():
     save(img, OUT, 5)
 
 
-def check():
+def fit():
     img, d = canvas(SAND)
-    y = header(d, 6, "'앞으로'는\n시기까지 물어보세요")
-    y = card(d, y + 20, [("지금 승인은 어느 단계인가요?", "NSW Planning Portal에서 누구나 확인"),
-                         ("내가 입주할 때 열리는 시설은?", "공원·상가·수영장이 몇 차에 포함되는지"),
-                         ("계약서의 Sunset date는 언제인가요?", "등기나 입주 허가가 나와야 하는 계약상 기한")],
-             label="상담 때 물어볼 3가지")
-    callout(d, y + 20, "콩코드 센트럴은?",
-            "NSW 주정부가 개발 계획을 심사하는 단계예요.\n세부 내용은 바뀔 수 있어요.")
-    source_line(d, "출처: NSW Planning Portal SSD-81999457 (2026년 12월 초 기준)")
+    y = header(d, 6, "콩코드 센트럴,\n이런 분께 잘 맞아요")
+    y = card(d, y + 35, [("기차로 출퇴근하시는 분", "T9은 지금, 메트로는 2032년 목표"),
+                         ("아이와 함께 지낼 집을 찾는 분", "공원·놀이터·어린이집이 단지 안에 계획"),
+                         ("장보기와 카페가 가까웠으면 하는 분", "슈퍼마켓과 상가도 단지 안에 계획"),
+                         ("이사까지 여유 있게 준비하는 분", "2029년 완공 목표")])
+    text_block(d, (80, y + 45), "하나라도 내 이야기 같다면, 동네부터 가볍게 둘러보세요.",
+               font("SemiBold", 34), fill=TERRA)
+    source_line(d, "개발사 발표 계획 기준 · NSW 주정부 심사 중(2026년 12월 초)으로 바뀔 수 있어요")
     footer(d)
     save(img, OUT, 6)
 
@@ -208,5 +208,5 @@ if __name__ == "__main__":
     now()
     metro()
     precinct()
-    check()
+    fit()
     cta()
