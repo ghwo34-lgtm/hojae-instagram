@@ -2,7 +2,7 @@
 
 Run from the repo root:  python posts/2026-12-26-melrose-ready-now/build.py
 Photos: developer renders cropped from Andy's deck (knowledge/melrose_01_합치기.pdf),
-text-free areas only. No prices on purpose.
+text-free areas only; kept in src/ because every .jpg in this folder is published as a slide. No prices on purpose.
 Sources, checked 2026-12-26:
 - melrosecentral.com.au / melrosecentral.srmresidential.com.au: apartments complete, 1-3 bed,
   podium park with BBQ and play areas.
@@ -34,7 +34,7 @@ def top_scrim(img, h=190, strength=170):
 
 
 def rounded_photo(img, name, xy, size, radius=28):
-    ph = Image.open(OUT / name).convert("RGB")
+    ph = Image.open(OUT / "src" / name).convert("RGB")
     crop_h = round(ph.width * size[1] / size[0])
     ph = ph.crop((0, ph.height - crop_h, ph.width, ph.height)).resize(size, Image.LANCZOS)
     mask = Image.new("L", (size[0] * 2, size[1] * 2), 0)
@@ -87,7 +87,7 @@ def source_line(d, text):
 def cover():
     img, _ = canvas(TERRA)
     ph = 800
-    img.paste(Image.open(OUT / "photo_cover.jpg").convert("RGB"), (0, 0))
+    img.paste(Image.open(OUT / "src" / "photo_cover.jpg").convert("RGB"), (0, 0))
     top_scrim(img)
     d = ImageDraw.Draw(img)
     topbar(d, 1, TOTAL, dark=True)
