@@ -1,0 +1,12 @@
+{
+  "instagram": {
+    "error": "POST /17841438409024514/media -> HTTP 400 OAuthException code=36003 sub=2207009: The aspect ratio is not supported.",
+    "failed_at": "2026-12-26T02:31:47+00:00",
+    "attempts": 1
+  },
+  "facebook": {
+    "error": "POST /1529670193567632/photos -> HTTP 400 OAuthException code=324 sub=2069019: Missing or invalid image file",
+    "failed_at": "2026-12-26T02:31:47+00:00",
+    "attempts": 1
+  }
+}
