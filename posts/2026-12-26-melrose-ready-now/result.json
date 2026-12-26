@@ -1,12 +1,12 @@
 {
   "instagram": {
-    "error": "POST /17841438409024514/media -> HTTP 400 OAuthException code=36003 sub=2207009: The aspect ratio is not supported.",
-    "failed_at": "2026-12-26T02:31:47+00:00",
-    "attempts": 1
+    "media_id": "17986900647125174",
+    "permalink": "https://www.instagram.com/p/DhZSglxjF0q/",
+    "published_at": "2026-12-26T02:33:35+00:00"
   },
   "facebook": {
-    "error": "POST /1529670193567632/photos -> HTTP 400 OAuthException code=324 sub=2069019: Missing or invalid image file",
-    "failed_at": "2026-12-26T02:31:47+00:00",
-    "attempts": 1
+    "post_id": "1529670193567632_122108968185584576",
+    "permalink": "https://www.facebook.com/122100093177584576/posts/122108968185584576",
+    "published_at": "2026-12-26T02:33:50+00:00"
   }
 }
