@@ -7,9 +7,10 @@ Sources (checked 2026-12-28):
 - NSW Government 'Buying property off the plan': copy of the registered plan at
   least 21 days before settlement; completion waits for building + registration.
 - Revenue NSW 'Who pays transfer duty and when': earliest of settlement or
-  3 months from signing; eligible off the plan buyers may defer up to 12 months.
+  3 months from signing; off the plan owner-occupiers who meet
+  all conditions may defer up to 12 months, but never past settlement.
 - Law Society of NSW 'Finalising your purchase': adjustments, electronic
-  settlement, interest if late. REINSW 'Preparing for settlement': keys.
+  settlement, interest or termination if late. REINSW 'Preparing for settlement': keys.
 """
 import sys
 from pathlib import Path
@@ -80,7 +81,7 @@ def timeline():
     d.rounded_rectangle((80, top, W - 80, top + 640), radius=28, fill=CREAM)
     steps = [
         ("계약 교환 (Exchange)", "양쪽이 서명한 계약서를 교환하고\n계약금(Deposit)을 내요."),
-        ("준비 기간 · 보통 약 6주", "대출, 보험, 세금을 차례로 준비해요."),
+        ("준비 기간 · 보통 약 6주", "대출 서류, 보험, 세금을 차례로 챙겨요."),
         ("최종 점검 (Final inspection)", "집 상태가 계약할 때와 같은지 확인해요."),
         ("잔금일 (Settlement)", "남은 금액을 내고 열쇠를 받아요."),
     ]
@@ -102,7 +103,7 @@ def prepare():
     img, d = canvas(SAND)
     y = header(d, 3, "6주 동안\n챙길 일 3가지")
     y = numbered(d, y + 16, [
-        ("대출 서류 마무리", "정식 승인을 받고, 은행 서류에\n서명해서 늦지 않게 돌려보내요."),
+        ("대출 서류 마무리", "정식 승인이 났는지 다시 확인하고,\n은행 서류에 서명해서 제때 보내요."),
         ("집 보험 알아보기", "보험을 언제부터 시작할지\n은행·컨베이언서와 미리 정해요."),
         ("취득세(Transfer duty) 준비", "잔금일과 계약 후 3개월 중\n더 빠른 날까지 내요."),
     ])
@@ -180,7 +181,7 @@ def the_day():
         ("완료되면 연락이 와요", "컨베이언서가 잔금이 끝났다고\n알려줘요."),
         ("열쇠는 에이전트에게서", "잔금 완료가 확인되면\n에이전트가 열쇠를 전해드려요."),
     ], accent=TERRA)
-    text_block(d, (80, H - 212), "날짜를 넘기면 이자가 붙을 수 있어요. 여유 있게 준비하세요.",
+    text_block(d, (80, H - 212), "날짜를 넘기면 이자나 계약 해지로 이어질 수 있어, 미리 준비해요.",
                font("SemiBold", 33), fill=GREEN)
     source_line(d, "Law Society of NSW, REINSW")
     footer(d)
@@ -196,7 +197,7 @@ def off_the_plan():
                font("Bold", 42), fill=SAND, spacing=1.35)
     numbered(d, top + 224, [
         ("미리 받는 서류가 있어요", "등록된 도면(Registered plan) 사본을\n잔금일 최소 21일 전까지 받아요."),
-        ("취득세를 미룰 수도 있어요", "조건이 맞으면 납부를 최대 12개월\n더 미룰 수 있어요. 금액은 같아요."),
+        ("취득세를 미룰 수도 있어요", "직접 살 집이고 조건이 맞으면 최대 12개월\n더 미뤄요. 완공이 먼저면 잔금일까지 내요."),
     ])
     text_block(d, (80, top + 688), "완공 소식이 들리면 대출 준비도 함께 시작하세요.",
                font("SemiBold", 34), fill=TERRA)
