@@ -1,4 +1,4 @@
-"""Project post (프로젝트): Grandeur Epping — home mix and metro access opposite Epping station.
+"""Project post (프로젝트): Grandeur of Epping — home mix and metro access opposite Epping station.
 
 Run from the repo root:  python posts/2026-12-29-grandeur-epping/build.py
 Drawn illustration only (no renders to hand); the cover says so. No prices on purpose.
@@ -6,7 +6,10 @@ Sources, checked 2026-12-29:
 - City of Parramatta assessment report DA/61/2018/C (21 Aug 2026, PPSSCC-804), applicant DGS Epping
   Development: 21 storeys, original mix 46/70/14/0 = 130, proposed 17/65/38/2 = 122. The report
   recommends approval; the panel's decision was NOT found, so the mix is labelled as a proposal.
-- apartments.com.au (48-53 Beecroft Rd listing): 120 m from Epping interchange, completion early 2029.
+- dgsgroups.com.au (developer): 122 units, 21 storeys, development period 2026-2029.
+- grandeurepping.com.au: 1, 2 and 3 bedroom homes, two levels of cafes/shops, rooftop garden.
+  Its terms forbid republishing site images without written consent, so none are used here.
+- apartments.com.au (48-53 Beecroft Rd listing): 120 m from Epping interchange.
 - City of Parramatta: Epping Town Centre Master Plan endorsed 13 Oct 2025 (long-term, funding dependent).
 - Metro station order: Metro North West & Bankstown Line.
 """
@@ -25,7 +28,7 @@ PEACH = "#F6D9B8"
 LIGHT = "#F6D98A"
 
 
-def header(d, idx, title, tag="프로젝트 · Grandeur Epping"):
+def header(d, idx, title, tag="프로젝트 · Grandeur of Epping"):
     topbar(d, idx, TOTAL)
     f = font("Bold", 28)
     w = d.textlength(tag, font=f) + 64
@@ -115,10 +118,10 @@ def cover():
     ph = 800
     img.paste(scene(ph), (0, 0))
     topbar(d, 1, TOTAL)
-    d.text((80, ph + 60), "화요일 프로젝트 · Grandeur Epping", font=font("SemiBold", 30), fill=PEACH)
+    d.text((80, ph + 60), "화요일 프로젝트 · Grandeur of Epping", font=font("SemiBold", 30), fill=PEACH)
     y = text_block(d, (80, ph + 115), "에핑역 맞은편에\n들어설 새 집", font("Bold", 80),
                    fill=CREAM, spacing=1.25)
-    text_block(d, (80, y + 22), "Grandeur Epping, 위치와 집 구성을 같이 볼게요.",
+    text_block(d, (80, y + 22), "Grandeur of Epping, 위치와 집 구성을 같이 볼게요.",
                font("Regular", 36), fill=CREAM)
     d.text((80, H - 80), "일러스트이며 실제 건물 모습과 달라요", font=font("Regular", 24), fill=PEACH)
     save(img, OUT, 1)
@@ -126,14 +129,14 @@ def cover():
 
 def glance():
     img, d = canvas(SAND)
-    y = header(d, 2, "Grandeur Epping은\n어떤 곳이에요?")
+    y = header(d, 2, "Grandeur of Epping은\n어떤 곳이에요?")
     y = text_block(d, (80, y + 20),
                    "Beecroft Road와 Rawson Street 사이에 계획된 Off the plan(완공 전에 먼저 "
-                   "계약하는 새집) 프로젝트예요. 아래층은 상가와 오피스, 위층은 집이에요.",
+                   "계약하는 새집) 프로젝트예요. 아래층에는 카페와 상점, 옥상에는 정원이 계획돼 있어요.",
                    font("Regular", 36), fill=INK)
     top = y + 35
     cells = [("약 120m", "에핑역(메트로·기차)까지"), ("21층", "저층부 상가·오피스 포함"),
-             ("122세대", "1~4베드룸, 변경안 기준"), ("2029년 초", "완공 예상 시기")]
+             ("122세대", "1·2·3베드룸 중심"), ("2029년", "완공 목표 시기")]
     cw, ch, g = 450, 210, 20
     for i, (a, b) in enumerate(cells):
         x, yy = 80 + (i % 2) * (cw + g), top + (i // 2) * (ch + g)
@@ -141,7 +144,7 @@ def glance():
         d.rounded_rectangle((x, yy, x + cw, yy + ch), radius=28, fill=TERRA if hot else CREAM)
         d.text((x + 36, yy + 48), a, font=font("Bold", 52), fill=CREAM if hot else TERRA)
         d.text((x + 36, yy + 128), b, font=font("Medium", 32), fill=PEACH if hot else INK)
-    source_line(d, "출처: City of Parramatta 심사 보고서(2026년 8월) · apartments.com.au")
+    source_line(d, "출처: DGS Property Groups · apartments.com.au(거리) · 일정은 바뀔 수 있어요")
     footer(d)
     save(img, OUT, 2)
 
@@ -240,7 +243,7 @@ def cta():
     y = text_block(d, (80, 330), "에핑의 새 집,\n같이 살펴볼까요?", font("Bold", 84),
                    fill=SAND, spacing=1.3)
     text_block(d, (80, y + 30),
-               "Grandeur Epping의 평면과 일정이 궁금하시면\n편하게 DM 주세요.",
+               "Grandeur of Epping의 평면과 일정이 궁금하시면\n편하게 DM 주세요.",
                font("Regular", 38), fill=SAND)
     top = H - 470
     d.line((80, top, W - 80, top), fill="#3A4A40", width=2)
