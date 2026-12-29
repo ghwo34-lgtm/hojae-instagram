@@ -7,7 +7,9 @@ Sources, checked 2026-12-29:
 - City of Parramatta assessment report DA/61/2018/C (21 Aug 2026, PPSSCC-804), applicant DGS Epping
   Development: 21 storeys, original mix 46/70/14/0 = 130, proposed 17/65/38/2 = 122. The report
   recommends approval; the panel's decision was NOT found, so the mix is labelled as a proposal.
-- dgsgroups.com.au (developer): 122 units, 21 storeys, development period 2026-2029.
+- dgsgroups.com.au (developer): 122 units, 21 storeys. It lists 2026-2029 as the development period
+  (page last edited June 2026) and apartments.com.au says early 2029; the slide uses 2030 as Andy,
+  the selling agent, advised on 2026-12-29.
 - grandeurepping.com.au: 1, 2 and 3 bedroom homes, two levels of cafes/shops, rooftop garden.
 - apartments.com.au (48-53 Beecroft Rd listing): 120 m from Epping interchange.
 - City of Parramatta: Epping Town Centre Master Plan endorsed 13 Oct 2025 (long-term, funding dependent).
@@ -103,7 +105,7 @@ def glance():
                    font("Regular", 34), fill=INK)
     top = y + 20
     cells = [("약 120m", "에핑역(메트로·기차)까지"), ("21층", "아래층에 카페와 상점"),
-             ("122세대", "1·2·3베드룸 중심"), ("2029년", "완공 목표 시기")]
+             ("122세대", "1·2·3베드룸 중심"), ("2030년", "완공 예정, 바뀔 수 있어요")]
     cw, ch, g = 450, 142, 16
     for i, (a, b) in enumerate(cells):
         x, yy = 80 + (i % 2) * (cw + 20), top + (i // 2) * (ch + g)
@@ -111,7 +113,7 @@ def glance():
         d.rounded_rectangle((x, yy, x + cw, yy + ch), radius=24, fill=TERRA if hot else CREAM)
         d.text((x + 32, yy + 20), a, font=font("Bold", 44), fill=CREAM if hot else TERRA)
         d.text((x + 32, yy + 84), b, font=font("Medium", 29), fill=PEACH if hot else INK)
-    d.text((80, H - 135), "출처: DGS Property Groups · apartments.com.au(거리) · 이미지: Artist impression",
+    d.text((80, H - 135), "출처: DGS Property Groups(층수·세대수) · apartments.com.au(거리) · 이미지: Artist impression",
            font=font("Regular", 24), fill=MUTED)
     footer(d)
     save(img, OUT, 2)
