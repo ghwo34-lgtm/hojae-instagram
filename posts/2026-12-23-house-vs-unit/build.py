@@ -7,6 +7,9 @@ Sources (checked 2026-12-23):
   units -1.1% / -3.1% / -7.1%, median $850,696; Sydney sales -32% on a year ago
   (3 months to November); downward pressure expected to continue into 2027.
 - NAB Sydney property market insights, Nov 2026 (Cotality data): median 44 days on market.
+- Cotality index methodology: units = strata title (apartments, villas, townhouses);
+  houses = Torrens title; median = middle estimated value of all homes, not of sales.
+- Rechecked 2026-12-30: still the latest monthly release; next one is due early January.
 - RBA media release 2026-33 (8 Dec 2026): cash rate target 4.85%.
 """
 import sys
@@ -75,10 +78,10 @@ def one_year():
     y = header(d, 2, "1년 동안\n얼마나 달라졌을까요?")
     top, bottom = y + 35, H - 350
     d.rounded_rectangle((80, top, W - 80, bottom), radius=28, fill=CREAM)
-    d.text((120, top + 32), "시드니 주택 가치 변화 (최근 1년)", font=font("SemiBold", 30), fill=MUTED)
+    d.text((120, top + 32), "시드니 주택 가치 변화 (2026년 11월까지 1년)", font=font("SemiBold", 30), fill=MUTED)
     zero = top + 160
     scale = (bottom - zero - 95) / 13.4
-    for x, name, val, col in [(210, "하우스 (단독주택)", 13.4, HOUSE), (610, "유닛 (아파트)", 7.1, UNIT)]:
+    for x, name, val, col in [(210, "하우스 (단독주택 등)", 13.4, HOUSE), (610, "유닛 (아파트 등)", 7.1, UNIT)]:
         d.text((x + 130, zero - 58), name, font=font("SemiBold", 34), fill=INK, anchor="ma")
         drop_bar(d, x, zero, 260, val * scale, col)
         d.text((x + 130, zero + val * scale + 14), f"-{val}%", font=font("Bold", 56), fill=INK, anchor="ma")
@@ -116,7 +119,7 @@ def recent():
 
 def median():
     img, d = canvas(SAND)
-    y = header(d, 4, "그럼 지금 가격대는\n어느 정도일까요?")
+    y = header(d, 4, "그럼 11월 말 가격대는\n어느 정도일까요?")
     top = y + 35
     d.rounded_rectangle((80, top, W - 80, top + 385), radius=28, fill=CREAM)
     full = W - 240
@@ -128,8 +131,8 @@ def median():
                             fill=col, corners=(False, True, True, False))
         yy += 170
     text_block(d, (80, top + 415),
-               "중위값(Median)은 집을 가격순으로 줄 세웠을 때 한가운데 있는 값이에요. "
-               "시드니 전체 숫자라서 동네마다 차이가 커요.",
+               "중위값(Median)은 집들의 추정 가치를 줄 세웠을 때 한가운데 값이에요. "
+               "유닛에는 아파트와 타운하우스가 함께 들어가요.",
                font("Regular", 34), fill=INK)
     takeaway(d, H - 320, "두 가격의 차이는 약 55만 달러")
     source_line(d)
