@@ -1,14 +1,14 @@
 """Project post (프로젝트): Grandeur of Epping — home mix and metro access opposite Epping station.
 
 Run from the repo root:  python posts/2026-12-29-grandeur-epping/build.py
-Drawn illustration only (no renders to hand); the cover says so. No prices on purpose.
+Photos: developer CGIs from Andy's folder "Epping - Grandeur/CGI" (added 2026-12-29 for this post),
+cropped into src/ because every .jpg directly in this folder is published. No prices on purpose.
 Sources, checked 2026-12-29:
 - City of Parramatta assessment report DA/61/2018/C (21 Aug 2026, PPSSCC-804), applicant DGS Epping
   Development: 21 storeys, original mix 46/70/14/0 = 130, proposed 17/65/38/2 = 122. The report
   recommends approval; the panel's decision was NOT found, so the mix is labelled as a proposal.
 - dgsgroups.com.au (developer): 122 units, 21 storeys, development period 2026-2029.
 - grandeurepping.com.au: 1, 2 and 3 bedroom homes, two levels of cafes/shops, rooftop garden.
-  Its terms forbid republishing site images without written consent, so none are used here.
 - apartments.com.au (48-53 Beecroft Rd listing): 120 m from Epping interchange.
 - City of Parramatta: Epping Town Centre Master Plan endorsed 13 Oct 2025 (long-term, funding dependent).
 - Metro station order: Metro North West & Bankstown Line.
@@ -23,9 +23,8 @@ from carousel import (CREAM, GOLD, GREEN, INK, MUTED, SAND, TERRA, H, W,  # noqa
                       canvas, font, footer, save, text_block, topbar)
 
 OUT = Path(__file__).resolve().parent
-TOTAL = 7
+TOTAL = 8
 PEACH = "#F6D9B8"
-LIGHT = "#F6D98A"
 
 
 def header(d, idx, title, tag="프로젝트 · Grandeur of Epping"):
@@ -60,98 +59,86 @@ def source_line(d, text):
     d.text((80, H - 150), text, font=font("Regular", 24), fill=MUTED)
 
 
-def scene(h):
-    """Generic 21-level tower on a podium, with a metro train in front."""
-    s = 2
-    im = Image.new("RGB", (W * s, h * s), SAND)
-    d = ImageDraw.Draw(im)
+def top_scrim(img, h=190, strength=150):
+    over = Image.new("L", (1, h))
+    for i in range(h):
+        over.putpixel((0, i), int(strength * (1 - i / h) ** 1.2))
+    img.paste(Image.new("RGB", (W, h), "#000000"), (0, 0), over.resize((W, h)))
 
-    def rect(x0, y0, x1, y1, c, r=0):
-        d.rounded_rectangle((x0 * s, y0 * s, x1 * s - 1, y1 * s - 1), radius=r * s, fill=c)
 
-    def tree(x, base, r, c=GREEN):
-        rect(x - 5, base - r, x + 5, base, "#5B4630")
-        d.ellipse(((x - r) * s, (base - r * 2.7) * s, (x + r) * s, (base - r * 0.7) * s), fill=c)
-
-    d.ellipse((810 * s, 170 * s, 930 * s, 290 * s), fill=GOLD)
-    base = h - 150
-    for x, w, t in [(0, 120, 250), (130, 110, 330), (250, 90, 200), (770, 130, 230),
-                    (900, 80, 160), (980, 100, 290)]:
-        rect(x, base - t, x + w, base, "#DFD2BA")
-    # tower: 18 levels over a 3-level podium
-    x0, x1, fl, pod = 415, 665, 27, 38
-    ptop = base - 3 * pod
-    top = ptop - 18 * fl
-    rect(x0, top, x1, ptop, CREAM)
-    rect(x0 - 6, top - 6, x1 + 6, top + 4, TERRA)
-    for f in range(18):
-        y = top + 8 + f * fl
-        for i in range(4):
-            wx = x0 + 12 + i * 58
-            rect(wx, y, wx + 52, y + 13, LIGHT if (f * 3 + i * 5) % 7 in (0, 2, 5) else "#A9B7AC")
-            rect(wx - 2, y + 13, wx + 54, y + 19, TERRA if (f // 3 + i) % 2 else "#8C9A8F")
-    rect(345, ptop, 735, base, GREEN)
-    rect(337, ptop - 6, 743, ptop + 4, GOLD)
-    for tx in (362, 388, 692, 718):
-        tree(tx, ptop - 4, 11, "#3F5A48")
-    for f in range(3):
-        for i in range(6):
-            wx = 361 + i * 61
-            y = ptop + 12 + f * pod
-            rect(wx, y, wx + 52, y + (26 if f == 2 else 20), LIGHT if (f + i) % 3 else "#A9B7AC")
-    for tx, r in [(300, 30), (785, 34), (60, 34), (1020, 32)]:
-        tree(tx, base, r)
-    rect(0, base, W, h, "#CDBD9F")
-    rect(0, h - 30, W, h - 22, "#5B4630")
-    rect(-60, h - 122, 700, h - 34, TERRA, 18)
-    rect(-60, h - 62, 700, h - 50, GOLD)
-    for i in range(7):
-        rect(20 + i * 92, h - 106, 88 + i * 92, h - 72, LIGHT, 6)
-    for i in range(9):
-        cx = 45 + i * 75
-        d.ellipse(((cx - 10) * s, (h - 42) * s, (cx + 10) * s, (h - 22) * s), fill=INK)
-    return im.resize((W, h), Image.LANCZOS)
+def rounded_photo(img, name, xy, size, radius=28):
+    ph = Image.open(OUT / "src" / name).convert("RGB")
+    y0 = (ph.height - size[1]) // 2
+    ph = ph.crop((0, y0, size[0], y0 + size[1]))
+    mask = Image.new("L", (size[0] * 2, size[1] * 2), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, size[0] * 2 - 1, size[1] * 2 - 1),
+                                           radius=radius * 2, fill=255)
+    img.paste(ph, xy, mask.resize(size, Image.LANCZOS))
 
 
 def cover():
-    img, d = canvas(TERRA)
-    ph = 800
-    img.paste(scene(ph), (0, 0))
-    topbar(d, 1, TOTAL)
-    d.text((80, ph + 60), "화요일 프로젝트 · Grandeur of Epping", font=font("SemiBold", 30), fill=PEACH)
-    y = text_block(d, (80, ph + 115), "에핑역 맞은편에\n들어설 새 집", font("Bold", 80),
+    img, _ = canvas(TERRA)
+    ph = 840
+    img.paste(Image.open(OUT / "src" / "cover.jpg").convert("RGB"), (0, 0))
+    top_scrim(img)
+    d = ImageDraw.Draw(img)
+    topbar(d, 1, TOTAL, dark=True)
+    d.text((80, ph + 55), "화요일 프로젝트 · Grandeur of Epping", font=font("SemiBold", 30), fill=PEACH)
+    y = text_block(d, (80, ph + 108), "에핑역 맞은편에\n들어설 새 집", font("Bold", 80),
                    fill=CREAM, spacing=1.25)
-    text_block(d, (80, y + 22), "Grandeur of Epping, 위치와 집 구성을 같이 볼게요.",
+    text_block(d, (80, y + 18), "Grandeur of Epping, 위치와 집 구성을 같이 볼게요.",
                font("Regular", 36), fill=CREAM)
-    d.text((80, H - 80), "일러스트이며 실제 건물 모습과 달라요", font=font("Regular", 24), fill=PEACH)
+    d.text((80, H - 80), "이미지: Artist impression", font=font("Regular", 24), fill=PEACH)
     save(img, OUT, 1)
 
 
 def glance():
     img, d = canvas(SAND)
     y = header(d, 2, "Grandeur of Epping은\n어떤 곳이에요?")
-    y = text_block(d, (80, y + 20),
-                   "Beecroft Road와 Rawson Street 사이에 계획된 Off the plan(완공 전에 먼저 "
-                   "계약하는 새집) 프로젝트예요. 아래층에는 카페와 상점, 옥상에는 정원이 계획돼 있어요.",
-                   font("Regular", 36), fill=INK)
-    top = y + 35
-    cells = [("약 120m", "에핑역(메트로·기차)까지"), ("21층", "저층부 상가·오피스 포함"),
+    y += 20
+    rounded_photo(img, "street.jpg", (80, y), (920, 300))
+    y = text_block(d, (80, y + 325),
+                   "Beecroft Road와 Rawson Street 사이에 계획된 Off the plan "
+                   "(완공 전에 먼저 계약하는 새집) 프로젝트예요.",
+                   font("Regular", 34), fill=INK)
+    top = y + 20
+    cells = [("약 120m", "에핑역(메트로·기차)까지"), ("21층", "아래층에 카페와 상점"),
              ("122세대", "1·2·3베드룸 중심"), ("2029년", "완공 목표 시기")]
-    cw, ch, g = 450, 210, 20
+    cw, ch, g = 450, 142, 16
     for i, (a, b) in enumerate(cells):
-        x, yy = 80 + (i % 2) * (cw + g), top + (i // 2) * (ch + g)
+        x, yy = 80 + (i % 2) * (cw + 20), top + (i // 2) * (ch + g)
         hot = i == 0
-        d.rounded_rectangle((x, yy, x + cw, yy + ch), radius=28, fill=TERRA if hot else CREAM)
-        d.text((x + 36, yy + 48), a, font=font("Bold", 52), fill=CREAM if hot else TERRA)
-        d.text((x + 36, yy + 128), b, font=font("Medium", 32), fill=PEACH if hot else INK)
-    source_line(d, "출처: DGS Property Groups · apartments.com.au(거리) · 일정은 바뀔 수 있어요")
+        d.rounded_rectangle((x, yy, x + cw, yy + ch), radius=24, fill=TERRA if hot else CREAM)
+        d.text((x + 32, yy + 20), a, font=font("Bold", 44), fill=CREAM if hot else TERRA)
+        d.text((x + 32, yy + 84), b, font=font("Medium", 29), fill=PEACH if hot else INK)
+    d.text((80, H - 135), "출처: DGS Property Groups · apartments.com.au(거리) · 이미지: Artist impression",
+           font=font("Regular", 24), fill=MUTED)
     footer(d)
     save(img, OUT, 2)
 
 
+def look():
+    img, d = canvas(SAND)
+    y = header(d, 3, "이미지로 먼저\n둘러볼까요?")
+    top = y + 30
+    items = [("living.jpg", "거실과 주방", "밝은 나무 톤 마감"),
+             ("balcony.jpg", "발코니", "거실에서 바로 이어져요"),
+             ("rooftop.jpg", "옥상 정원", "입주민이 함께 쓰는 공간"),
+             ("retail.jpg", "카페와 상점", "아래층에서 바로")]
+    for i, (f, a, b) in enumerate(items):
+        x, yy = 80 + (i % 2) * 470, top + (i // 2) * 350
+        d.rounded_rectangle((x, yy, x + 450, yy + 330), radius=28, fill=CREAM)
+        rounded_photo(img, f, (x, yy), (450, 225))
+        d.text((x + 28, yy + 235), a, font=font("SemiBold", 34), fill=INK)
+        d.text((x + 28, yy + 281), b, font=font("Regular", 28), fill=MUTED)
+    source_line(d, "이미지: Artist impression · 마감과 구조는 세대마다 다를 수 있어요")
+    footer(d)
+    save(img, OUT, 3)
+
+
 def metro():
     img, d = canvas(SAND)
-    y = header(d, 3, "갈아타지 않고\n시티까지 한 번에")
+    y = header(d, 4, "갈아타지 않고\n시티까지 한 번에")
     y = text_block(d, (80, y + 20), "에핑에서 메트로를 타면 몇 정거장일까요?",
                    font("Regular", 36), fill=INK)
     top, bottom = y + 30, H - 175
@@ -175,12 +162,12 @@ def metro():
                fill=PEACH if here else TERRA, anchor="rm")
     source_line(d, "주요 역만 표시했어요. 이스트우드·로즈 방면은 같은 역에서 T9 기차를 타요.")
     footer(d)
-    save(img, OUT, 3)
+    save(img, OUT, 4)
 
 
 def mix():
     img, d = canvas(SAND)
-    y = header(d, 4, "가족이 살 만한 집을\n늘린 구성이에요")
+    y = header(d, 5, "가족이 살 만한 집을\n늘린 구성이에요")
     y = text_block(d, (80, y + 20),
                    "처음 승인된 계획과 올해 변경안을 비교하면, 3베드 이상이 14세대에서 "
                    "40세대로 늘었어요.", font("Regular", 36), fill=INK)
@@ -205,12 +192,12 @@ def mix():
             d.text((x0 + val * unit + 16, yy + 17), str(val), font=font("Bold", 30), fill=tc, anchor="lm")
     source_line(d, "출처: City of Parramatta 심사 보고서(2026년 8월) · 최종 구성은 달라질 수 있어요")
     footer(d)
-    save(img, OUT, 4)
+    save(img, OUT, 5)
 
 
 def town():
     img, d = canvas(SAND)
-    y = header(d, 5, "에핑 중심가도\n새 그림을 그리고 있어요")
+    y = header(d, 6, "에핑 중심가도\n새 그림을 그리고 있어요")
     y = text_block(d, (80, y + 20),
                    "파라마타 시의회가 2025년 10월 에핑 타운센터 마스터플랜(동네의 장기 밑그림)을 "
                    "채택했어요.", font("Regular", 36), fill=INK)
@@ -220,12 +207,12 @@ def town():
              label="마스터플랜에 담긴 내용")
     source_line(d, "출처: City of Parramatta · 장기 계획이라 시기와 내용은 달라질 수 있어요")
     footer(d)
-    save(img, OUT, 5)
+    save(img, OUT, 6)
 
 
 def prepare():
     img, d = canvas(SAND)
-    y = header(d, 6, "입주까지 남은 시간,\n이렇게 써보세요")
+    y = header(d, 7, "입주까지 남은 시간,\n이렇게 써보세요")
     y = text_block(d, (80, y + 20),
                    "완공까지 여유가 있다는 건, 차근차근 준비할 시간이 있다는 뜻이기도 해요.",
                    font("Regular", 36), fill=INK)
@@ -234,7 +221,7 @@ def prepare():
                          ("출퇴근 시간에 에핑역 이용해 보기", "평일 아침 메트로를 직접 타보기")],
              label="지금부터 할 수 있는 3가지")
     footer(d)
-    save(img, OUT, 6)
+    save(img, OUT, 7)
 
 
 def cta():
@@ -259,5 +246,5 @@ def cta():
 
 
 if __name__ == "__main__":
-    for make in (cover, glance, metro, mix, town, prepare, cta):
+    for make in (cover, glance, look, metro, mix, town, prepare, cta):
         make()
