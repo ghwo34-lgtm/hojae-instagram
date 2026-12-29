@@ -113,7 +113,7 @@ def glance():
         d.rounded_rectangle((x, yy, x + cw, yy + ch), radius=24, fill=TERRA if hot else CREAM)
         d.text((x + 32, yy + 20), a, font=font("Bold", 44), fill=CREAM if hot else TERRA)
         d.text((x + 32, yy + 84), b, font=font("Medium", 29), fill=PEACH if hot else INK)
-    d.text((80, H - 135), "출처: DGS Property Groups(층수·세대수) · apartments.com.au(거리) · 이미지: Artist impression",
+    d.text((80, H - 135), "출처: DGS(층수·세대수) · apartments.com.au(거리) · 이미지: Artist impression",
            font=font("Regular", 24), fill=MUTED)
     footer(d)
     save(img, OUT, 2)
